@@ -123,13 +123,31 @@
     headless Wagtail CMS serving artists, releases, concerts, and
     editorial content.<br />
     </li>
-    <li>Built a pluggable system for integrating music platforms
-    (Spotify, Yandex Music), so new ones can be added without touching
-    existing code.<br />
+    <li>Built an artist and label dashboard: site accounts with email
+    flows (SES), artist/label access requests and roles, self-service
+    release and concert editing with background geocoding, and streaming
+    analytics by period, city and track.<br />
     </li>
-    <li>Replaced HTML scraping with resilient async API clients (httpx)
-    featuring retries, a shared proxy pool, and TOTP-based Spotify
-    authentication.<br />
+    <li>Launched an online shop for the print magazine: Stripe orders
+    synced into the admin, a stock limit with sold-out state and
+    low-stock alerts, refunds returned to stock, and buyer email
+    follow-ups.<br />
+    </li>
+    <li>Connected the CMS to the team’s channels: release reviews
+    imported from the Telegram channel archive with automatic release
+    matching, publishing to the Telegram channel, and Spotify playlists
+    built from the catalog.<br />
+    </li>
+    <li>Built a pluggable system for integrating music platforms
+    (Spotify, Apple Music, YouTube, Yandex Music, Deezer, Tidal), so new
+    ones can be added without touching existing code.<br />
+    </li>
+    <li>Deduplicated the catalog across platforms by UPC/ISRC codes, and
+    built a genre taxonomy extended with MusicBrainz styles.<br />
+    </li>
+    <li>Replaced HTML scraping with resilient API clients (httpx, gevent
+    fan-out) featuring retries, a shared proxy pool, and TOTP-based
+    Spotify authentication.<br />
     </li>
     <li>Built an event-driven serverless pipeline on AWS (EventBridge,
     Lambda, SQS) for scheduled data harvesting, with partial-batch
@@ -147,11 +165,19 @@
     read paths CDN-cacheable (ETag/304, Cache-Control, GZip, responsive
     WebP images).<br />
     </li>
-    <li>Added geo-aware features with GeoDjango/PostGIS, filtering
-    concerts by viewer country and region.<br />
+    <li>Added geo-aware concert listings, filtered by the viewer’s
+    country and region, with concerts also collected from Yandex Afisha
+    and geocoded via OpenStreetMap.<br />
     </li>
-    <li>Set up the editorial CMS on headless Wagtail with custom
-    StreamField blocks, OEmbed embeds, and multilingual content.<br />
+    <li>Put the Vercel SSR frontend and the Django API behind one
+    CloudFront distribution on a single domain, and generated frontend
+    TypeScript types from the API’s OpenAPI 3 schema.<br />
+    </li>
+    <li>Set up the editorial CMS on headless Wagtail and continuously
+    tailored it to the team’s workflow: custom StreamField blocks,
+    multilingual content, draft previews on the live frontend, an inbox
+    for submissions with email replies, folder-based media management,
+    role-based access, and a fully Russian-localized interface.<br />
     </li>
     <li>Extended the Django admin into an operations console for
     application approvals, duplicate merging, and forced re-syncs.<br />
@@ -161,10 +187,10 @@
     reproducible infrastructure.</li>
     </ul>
     <p><strong>Stack:</strong><br />
-    Python, Django, DRF, Wagtail, PostgreSQL/PostGIS, asyncio/httpx, AWS
-    (ECS Fargate, Lambda, SQS, EventBridge, RDS, S3, CloudFront, ECR),
-    Terraform, Docker, GitHub Actions, Spotify / Yandex Music / Odesli
-    APIs.</p>
+    Python, Django, DRF, Wagtail, PostgreSQL, httpx/gevent, AWS (EC2,
+    ECS Fargate, Lambda, SQS, EventBridge, RDS, S3, CloudFront, SES,
+    Secrets Manager), Terraform, Docker, GitHub Actions, Stripe, Vercel,
+    Spotify / Apple Music / YouTube / Yandex Music / Odesli APIs.</p>
     <hr />
     <h1 id="past">Past</h1>
     <h2 id="fermata-software-engineer">Fermata — Software Engineer</h2>

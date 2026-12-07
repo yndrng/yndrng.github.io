@@ -89,19 +89,24 @@ Python, Django (w. templates), Claude Code, Slack Workflows
 
 - Coordinated a team of developers with a light touch, alongside hands-on engineering.  
 - Launched the public-facing website: a Django REST API with a headless Wagtail CMS serving artists, releases, concerts, and editorial content.  
-- Built a pluggable system for integrating music platforms (Spotify, Yandex Music), so new ones can be added without touching existing code.  
-- Replaced HTML scraping with resilient async API clients (httpx) featuring retries, a shared proxy pool, and TOTP-based Spotify authentication.  
+- Built an artist and label dashboard: site accounts with email flows (SES), artist/label access requests and roles, self-service release and concert editing with background geocoding, and streaming analytics by period, city and track.  
+- Launched an online shop for the print magazine: Stripe orders synced into the admin, a stock limit with sold-out state and low-stock alerts, refunds returned to stock, and buyer email follow-ups.  
+- Connected the CMS to the team's channels: release reviews imported from the Telegram channel archive with automatic release matching, publishing to the Telegram channel, and Spotify playlists built from the catalog.  
+- Built a pluggable system for integrating music platforms (Spotify, Apple Music, YouTube, Yandex Music, Deezer, Tidal), so new ones can be added without touching existing code.  
+- Deduplicated the catalog across platforms by UPC/ISRC codes, and built a genre taxonomy extended with MusicBrainz styles.  
+- Replaced HTML scraping with resilient API clients (httpx, gevent fan-out) featuring retries, a shared proxy pool, and TOTP-based Spotify authentication.  
 - Built an event-driven serverless pipeline on AWS (EventBridge, Lambda, SQS) for scheduled data harvesting, with partial-batch failure handling and DLQ redrive.  
 - Implemented rate-limited cross-platform link syndication via Odesli, as a scheduled job within a daily request budget.  
 - Migrated data storage from Google Sheets to a Django REST API on PostgreSQL, and infrastructure from DigitalOcean to AWS: backend on ECS Fargate, frontend on CloudFront.  
 - Optimized API performance and cost: eliminated N+1 queries, added indexes, moved leaderboards onto a materialized view, and made read paths CDN-cacheable (ETag/304, Cache-Control, GZip, responsive WebP images).  
-- Added geo-aware features with GeoDjango/PostGIS, filtering concerts by viewer country and region.  
-- Set up the editorial CMS on headless Wagtail with custom StreamField blocks, OEmbed embeds, and multilingual content.  
+- Added geo-aware concert listings, filtered by the viewer's country and region, with concerts also collected from Yandex Afisha and geocoded via OpenStreetMap.  
+- Put the Vercel SSR frontend and the Django API behind one CloudFront distribution on a single domain, and generated frontend TypeScript types from the API's OpenAPI 3 schema.  
+- Set up the editorial CMS on headless Wagtail and continuously tailored it to the team's workflow: custom StreamField blocks, multilingual content, draft previews on the live frontend, an inbox for submissions with email replies, folder-based media management, role-based access, and a fully Russian-localized interface.  
 - Extended the Django admin into an operations console for application approvals, duplicate merging, and forced re-syncs.  
 - Built CI/CD pipelines (GitHub Actions) for automated testing and deployments, and provisioned AWS with Terraform for versioned, reproducible infrastructure.  
 
 **Stack:**  
-Python, Django, DRF, Wagtail, PostgreSQL/PostGIS, asyncio/httpx, AWS (ECS Fargate, Lambda, SQS, EventBridge, RDS, S3, CloudFront, ECR), Terraform, Docker, GitHub Actions, Spotify / Yandex Music / Odesli APIs.
+Python, Django, DRF, Wagtail, PostgreSQL, httpx/gevent, AWS (EC2, ECS Fargate, Lambda, SQS, EventBridge, RDS, S3, CloudFront, SES, Secrets Manager), Terraform, Docker, GitHub Actions, Stripe, Vercel, Spotify / Apple Music / YouTube / Yandex Music / Odesli APIs.
 
 ---
 
